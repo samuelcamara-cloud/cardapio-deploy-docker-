@@ -1,0 +1,9 @@
+{% if messages %}
+  {% for message in messages %}
+  {# o Django usa "error", mas no Bootstrap a cor de erro é "danger" #}
+  <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show" role="alert">
+    {{ message }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+  </div>
+  {% endfor %}
+{% endif %}

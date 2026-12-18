@@ -1,0 +1,27 @@
+{% extends "registration/base.html" %}
+{% load crispy_forms_tags %}
+
+{% block title %}Meu perfil{% endblock %}
+
+{% block conteudo_conta %}
+<h1 class="h3 mb-4">Meu perfil</h1>
+<dl class="row">
+  <dt class="col-4">E-mail</dt>
+  <dd class="col-8">{{ user.email }}</dd>
+  <dt class="col-4">Cliente desde</dt>
+  <dd class="col-8">{{ user.date_joined|date:"d/m/Y" }}</dd>
+</dl>
+<form method="post">
+  {% csrf_token %}
+  {{ form|crispy }}
+  <button type="submit" class="btn btn-danger">Salvar</button>
+  <a href="{% url 'password_change' %}" class="btn btn-outline-secondary">Alterar senha</a>
+</form>
+<hr>
+<form action="{% url 'logout' %}" method="post">
+  {% csrf_token %}
+  <button type="submit" class="btn btn-link link-danger p-0">
+    <i class="bi bi-box-arrow-right"></i> Sair
+  </button>
+</form>
+{% endblock conteudo_conta %}

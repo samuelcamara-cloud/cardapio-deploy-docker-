@@ -1,0 +1,378 @@
+[
+{
+    "model": "contas.usuario",
+    "pk": 1,
+    "fields": {
+        "password": "pbkdf2_sha256$1500000$lxwV7nFiWGsGUtl2eCYwgJ$OaiX25AVz1IlNgEu5Wh0jRWLkzMmUwLkmKp6VKbGR1w=",
+        "last_login": null,
+        "is_superuser": true,
+        "username": "admin@lanchonete.com",
+        "first_name": "Administrador",
+        "last_name": "",
+        "is_staff": true,
+        "is_active": true,
+        "date_joined": "2026-12-18T02:37:52.813Z",
+        "email": "admin@lanchonete.com",
+        "groups": [],
+        "user_permissions": []
+    }
+},
+{
+    "model": "contas.usuario",
+    "pk": 2,
+    "fields": {
+        "password": "pbkdf2_sha256$1500000$c8XZK0YghPCqNFG2NvVoF3$+87N1XyxL/oEZx8abONA3u4fLX9Rhi9kgJfe3MmdMIo=",
+        "last_login": null,
+        "is_superuser": false,
+        "username": "maria@email.com",
+        "first_name": "Maria Souza",
+        "last_name": "",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-12-18T02:37:52.983Z",
+        "email": "maria@email.com",
+        "groups": [],
+        "user_permissions": []
+    }
+},
+{
+    "model": "contas.usuario",
+    "pk": 3,
+    "fields": {
+        "password": "pbkdf2_sha256$1500000$zQ4kTEteaQd8Aj0MYVHjXg$Ya+c6JZ1cuPYw1AeCKZ5i7cfWutfwql2NcsXEX/PoD0=",
+        "last_login": null,
+        "is_superuser": false,
+        "username": "joao@email.com",
+        "first_name": "João Lima",
+        "last_name": "",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-12-18T02:37:53.153Z",
+        "email": "joao@email.com",
+        "groups": [],
+        "user_permissions": []
+    }
+},
+{
+    "model": "cardapio.pedido",
+    "pk": 1,
+    "fields": {
+        "cliente": 2,
+        "status": "entregue",
+        "tipo": "mesa",
+        "mesa": 3,
+        "observacoes": "",
+        "criado_em": "2026-12-15T15:10:00Z",
+        "nota": 5,
+        "comentario": "Tudo muito gostoso!"
+    }
+},
+{
+    "model": "cardapio.pedido",
+    "pk": 2,
+    "fields": {
+        "cliente": 3,
+        "status": "entregue",
+        "tipo": "retirada",
+        "mesa": null,
+        "observacoes": "Sem cebola no X-Salada",
+        "criado_em": "2026-12-15T22:32:00Z",
+        "nota": 4,
+        "comentario": "Demorou um pouco, mas estava bom."
+    }
+},
+{
+    "model": "cardapio.pedido",
+    "pk": 3,
+    "fields": {
+        "cliente": 2,
+        "status": "entregue",
+        "tipo": "retirada",
+        "mesa": null,
+        "observacoes": "",
+        "criado_em": "2026-12-16T14:45:00Z",
+        "nota": null,
+        "comentario": ""
+    }
+},
+{
+    "model": "cardapio.pedido",
+    "pk": 4,
+    "fields": {
+        "cliente": 3,
+        "status": "cancelado",
+        "tipo": "mesa",
+        "mesa": 12,
+        "observacoes": "",
+        "criado_em": "2026-12-16T16:05:00Z",
+        "nota": null,
+        "comentario": ""
+    }
+},
+{
+    "model": "cardapio.pedido",
+    "pk": 5,
+    "fields": {
+        "cliente": 2,
+        "status": "entregue",
+        "tipo": "mesa",
+        "mesa": 7,
+        "observacoes": "",
+        "criado_em": "2026-12-16T23:18:00Z",
+        "nota": 3,
+        "comentario": ""
+    }
+},
+{
+    "model": "cardapio.pedido",
+    "pk": 6,
+    "fields": {
+        "cliente": 3,
+        "status": "recebido",
+        "tipo": "mesa",
+        "mesa": 5,
+        "observacoes": "Capricha na batata",
+        "criado_em": "2026-12-17T22:41:00Z",
+        "nota": null,
+        "comentario": ""
+    }
+},
+{
+    "model": "cardapio.pedido",
+    "pk": 7,
+    "fields": {
+        "cliente": 2,
+        "status": "em_preparo",
+        "tipo": "retirada",
+        "mesa": null,
+        "observacoes": "",
+        "criado_em": "2026-12-17T22:28:00Z",
+        "nota": null,
+        "comentario": ""
+    }
+},
+{
+    "model": "cardapio.pedido",
+    "pk": 8,
+    "fields": {
+        "cliente": 3,
+        "status": "pronto",
+        "tipo": "retirada",
+        "mesa": null,
+        "observacoes": "",
+        "criado_em": "2026-12-17T22:12:00Z",
+        "nota": null,
+        "comentario": ""
+    }
+},
+{
+    "model": "cardapio.itempedido",
+    "pk": 1,
+    "fields": {
+        "pedido": 1,
+        "produto": 1,
+        "quantidade": 2,
+        "preco_unitario": "18.90"
+    }
+},
+{
+    "model": "cardapio.itempedido",
+    "pk": 2,
+    "fields": {
+        "pedido": 1,
+        "produto": 5,
+        "quantidade": 1,
+        "preco_unitario": "16.00"
+    }
+},
+{
+    "model": "cardapio.itempedido",
+    "pk": 3,
+    "fields": {
+        "pedido": 1,
+        "produto": 9,
+        "quantidade": 2,
+        "preco_unitario": "6.00"
+    }
+},
+{
+    "model": "cardapio.itempedido",
+    "pk": 4,
+    "fields": {
+        "pedido": 2,
+        "produto": 2,
+        "quantidade": 1,
+        "preco_unitario": "20.90"
+    }
+},
+{
+    "model": "cardapio.itempedido",
+    "pk": 5,
+    "fields": {
+        "pedido": 2,
+        "produto": 10,
+        "quantidade": 1,
+        "preco_unitario": "8.50"
+    }
+},
+{
+    "model": "cardapio.itempedido",
+    "pk": 6,
+    "fields": {
+        "pedido": 3,
+        "produto": 3,
+        "quantidade": 1,
+        "preco_unitario": "24.90"
+    }
+},
+{
+    "model": "cardapio.itempedido",
+    "pk": 7,
+    "fields": {
+        "pedido": 3,
+        "produto": 8,
+        "quantidade": 1,
+        "preco_unitario": "29.90"
+    }
+},
+{
+    "model": "cardapio.itempedido",
+    "pk": 8,
+    "fields": {
+        "pedido": 3,
+        "produto": 9,
+        "quantidade": 1,
+        "preco_unitario": "6.00"
+    }
+},
+{
+    "model": "cardapio.itempedido",
+    "pk": 9,
+    "fields": {
+        "pedido": 4,
+        "produto": 1,
+        "quantidade": 1,
+        "preco_unitario": "18.90"
+    }
+},
+{
+    "model": "cardapio.itempedido",
+    "pk": 10,
+    "fields": {
+        "pedido": 4,
+        "produto": 12,
+        "quantidade": 1,
+        "preco_unitario": "4.00"
+    }
+},
+{
+    "model": "cardapio.itempedido",
+    "pk": 11,
+    "fields": {
+        "pedido": 5,
+        "produto": 1,
+        "quantidade": 1,
+        "preco_unitario": "18.90"
+    }
+},
+{
+    "model": "cardapio.itempedido",
+    "pk": 12,
+    "fields": {
+        "pedido": 5,
+        "produto": 6,
+        "quantidade": 1,
+        "preco_unitario": "18.00"
+    }
+},
+{
+    "model": "cardapio.itempedido",
+    "pk": 13,
+    "fields": {
+        "pedido": 5,
+        "produto": 13,
+        "quantidade": 2,
+        "preco_unitario": "9.00"
+    }
+},
+{
+    "model": "cardapio.itempedido",
+    "pk": 14,
+    "fields": {
+        "pedido": 5,
+        "produto": 11,
+        "quantidade": 2,
+        "preco_unitario": "8.00"
+    }
+},
+{
+    "model": "cardapio.itempedido",
+    "pk": 15,
+    "fields": {
+        "pedido": 6,
+        "produto": 3,
+        "quantidade": 2,
+        "preco_unitario": "24.90"
+    }
+},
+{
+    "model": "cardapio.itempedido",
+    "pk": 16,
+    "fields": {
+        "pedido": 6,
+        "produto": 5,
+        "quantidade": 1,
+        "preco_unitario": "16.00"
+    }
+},
+{
+    "model": "cardapio.itempedido",
+    "pk": 17,
+    "fields": {
+        "pedido": 6,
+        "produto": 9,
+        "quantidade": 2,
+        "preco_unitario": "6.00"
+    }
+},
+{
+    "model": "cardapio.itempedido",
+    "pk": 18,
+    "fields": {
+        "pedido": 7,
+        "produto": 4,
+        "quantidade": 2,
+        "preco_unitario": "9.50"
+    }
+},
+{
+    "model": "cardapio.itempedido",
+    "pk": 19,
+    "fields": {
+        "pedido": 7,
+        "produto": 10,
+        "quantidade": 2,
+        "preco_unitario": "8.50"
+    }
+},
+{
+    "model": "cardapio.itempedido",
+    "pk": 20,
+    "fields": {
+        "pedido": 8,
+        "produto": 2,
+        "quantidade": 1,
+        "preco_unitario": "20.90"
+    }
+},
+{
+    "model": "cardapio.itempedido",
+    "pk": 21,
+    "fields": {
+        "pedido": 8,
+        "produto": 14,
+        "quantidade": 1,
+        "preco_unitario": "8.50"
+    }
+}
+]

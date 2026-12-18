@@ -1,0 +1,19 @@
+<div class="row g-3">
+  {% for coluna in colunas %}
+  <div class="col-md-4">
+    <div class="card h-100 border-{{ coluna.cor }}">
+      <div class="card-header text-bg-{{ coluna.cor }} d-flex justify-content-between">
+        <span class="fw-semibold">{{ coluna.nome }}</span>
+        <span class="badge text-bg-light">{{ coluna.pedidos|length }}</span>
+      </div>
+      <div class="card-body bg-body-tertiary">
+        {% for pedido in coluna.pedidos %}
+          {% include "dashboard/partials/_card_pedido.html" %}
+        {% empty %}
+          <p class="text-center text-body-secondary my-4">Nada aqui</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>

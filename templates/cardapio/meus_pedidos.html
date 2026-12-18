@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Meus pedidos{% endblock %}
+
+{% block content %}
+<h1 class="h2 mb-4">Meus pedidos</h1>
+
+{% if pedidos %}
+<div class="list-group shadow-sm">
+  {% for pedido in pedidos %}
+  <a href="{% url 'cardapio:acompanhar-pedido' pedido.id %}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center py-3">
+    <div>
+      <div class="fw-semibold">Pedido #{{ pedido.id }}</div>
+      <small class="text-body-secondary">{{ pedido.criado_em|date:"d/m/Y H:i" }}</small>
+    </div>
+    <div class="text-end">
+      <div class="fw-bold">R$ {{ pedido.total }}</div>
+      {% include "partials/_status_pedido.html" %}
+    </div>
+  </a>
+  {% endfor %}
+</div>
+{% include "partials/_paginacao.html" with pagina=pedidos %}
+{% else %}
+<div class="text-center py-5">
+  <i class="bi bi-receipt display-1 text-body-secondary"></i>
+  <p class="fs-5 mt-3">Você ainda não fez pedidos.</p>
+  <a href="{% url 'cardapio:index' %}" class="btn btn-danger">Ver o cardápio</a>
+</div>
+{% endif %}
+{% endblock content %}

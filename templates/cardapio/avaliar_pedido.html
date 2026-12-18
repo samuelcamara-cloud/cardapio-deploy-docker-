@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+
+{% block title %}Avaliar pedido #{{ pedido.id }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-7 col-lg-5">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h1 class="h3 mb-1">Avaliar pedido #{{ pedido.id }}</h1>
+        <p class="text-body-secondary">Pedido de {{ pedido.criado_em|date:"d/m/Y" }} - R$ {{ pedido.total }}</p>
+        <form method="post">
+          {% csrf_token %}
+          {{ form|crispy }}
+          <button type="submit" class="btn btn-warning"><i class="bi bi-star-fill"></i> Enviar</button>
+          <a href="{% url 'cardapio:acompanhar-pedido' pedido.id %}" class="btn btn-outline-secondary">Voltar</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock content %}

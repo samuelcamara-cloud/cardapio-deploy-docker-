@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Produtos{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1 class="h2 mb-0">Produtos</h1>
+  <a href="{% url 'dashboard:criar-produto' %}" class="btn btn-danger"><i class="bi bi-plus-lg"></i> Novo produto</a>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    {% if produtos %}
+    <div class="table-responsive">
+      <table class="table align-middle bg-white shadow-sm">
+        <thead class="table-light">
+          <tr>
+            <th class="col-1">Imagem</th>
+            <th>Nome</th>
+            <th>Categoria</th>
+            <th class="text-end">Preço</th>
+            <th>Disponível</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for produto in produtos %}
+          <tr>
+            <td class="col-1">
+              <div class="ratio ratio-1x1">
+                {% include "cardapio/partials/_imagem_produto.html" %}
+              </div>
+            </td>
+            <td><a href="{% url 'dashboard:editar-produto' produto.id %}">{{ produto.nome }}</a></td>
+            <td>{{ produto.categoria }}</td>
+            <td class="text-end text-nowrap">R$ {{ produto.preco }}</td>
+            <td>
+              {# liga e desliga a disponibilidade direto na lista #}
+              <form action="{% url 'dashboard:alternar-disponibilidade' produto.id %}" method="post">
+                {% csrf_token %}
+                {% if produto.disponivel %}
+                <button type="submit" class="btn btn-sm btn-success"><i class="bi bi-toggle-on"></i> Sim</button>
+                {% else %}
+                <button type="submit" class="btn btn-sm btn-outline-secondary"><i class="bi bi-toggle-off"></i> Não</button>
+                {% endif %}
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% include "partials/_paginacao.html" with pagina=produtos %}
+    {% else %}
+    <div class="alert alert-light text-center">
+      Nenhum produto ainda. <a href="{% url 'dashboard:criar-produto' %}">Cadastre o primeiro produto</a>.
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card shadow-sm">
+      <div class="card-header fw-semibold"><i class="bi bi-trophy text-warning"></i> Mais pedidos</div>
+      {% if mais_pedidos %}
+      <ol class="list-group list-group-flush list-group-numbered">
+        {% for produto, quantidade in mais_pedidos %}
+        <li class="list-group-item d-flex justify-content-between">
+          <span class="me-auto ms-2">{{ produto.nome }}</span>
+          <span class="badge text-bg-danger rounded-pill">{{ quantidade }}</span>
+        </li>
+        {% endfor %}
+      </ol>
+      {% else %}
+      <div class="card-body text-body-secondary">Nenhum pedido entregue ainda.</div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock content %}

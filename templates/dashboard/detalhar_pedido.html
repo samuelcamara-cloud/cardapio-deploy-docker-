@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Pedido #{{ pedido.id }}{% endblock %}
+
+{% block content %}
+<a href="{% url 'dashboard:pedidos' %}" class="btn btn-link px-0"><i class="bi bi-arrow-left"></i> Pedidos</a>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <h1 class="h2 mb-0">Pedido #{{ pedido.id }} {% include "partials/_status_pedido.html" %}</h1>
+  <div class="d-flex gap-2">
+    {% if pedido.pode_avancar %}
+    <form action="{% url 'dashboard:avancar-pedido' pedido.id %}" method="post">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-success">
+        <i class="bi bi-arrow-right"></i> {{ pedido.nome_proximo_status }}
+      </button>
+    </form>
+    {% endif %}
+    {% if pedido.status == "recebido" or pedido.status == "em_preparo" %}
+    <form action="{% url 'dashboard:cancelar-pedido' pedido.id %}" method="post">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-outline-danger">Cancelar</button>
+    </form>
+    {% endif %}
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <dl class="row">
+          <dt class="col-sm-4">Cliente</dt>
+          <dd class="col-sm-8">{{ pedido.cliente }}<br><small class="text-body-secondary">{{ pedido.cliente.email }}</small></dd>
+        </dl>
+        {% include "partials/_dados_pedido.html" %}
+      </div>
+    </div>
+    {% if pedido.nota %}
+    <h2 class="h5 mt-4">Avaliação</h2>
+    {% include "partials/_avaliacao_pedido.html" %}
+    {% endif %}
+  </div>
+  <div class="col-lg-7">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        {% include "partials/_itens_pedido.html" %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock content %}

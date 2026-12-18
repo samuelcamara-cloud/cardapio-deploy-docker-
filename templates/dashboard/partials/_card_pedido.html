@@ -1,0 +1,39 @@
+<div class="card shadow-sm mb-3">
+  <div class="card-body">
+    <div class="d-flex justify-content-between">
+      <a href="{% url 'dashboard:detalhar-pedido' pedido.id %}" class="fw-bold">#{{ pedido.id }}</a>
+      <small class="text-body-secondary">há {{ pedido.criado_em|timesince }}</small>
+    </div>
+    <div class="mb-2">
+      {% if pedido.mesa %}
+      <span class="badge text-bg-dark">Mesa {{ pedido.mesa }}</span>
+      {% else %}
+      <span class="badge text-bg-light border">Retirada</span>
+      {% endif %}
+    </div>
+    <ul class="list-unstyled mb-2">
+      {% for item in pedido.itens %}
+      <li><span class="fw-semibold">{{ item.quantidade }}x</span> {{ item.produto.nome }}</li>
+      {% endfor %}
+    </ul>
+    {% if pedido.observacoes %}
+    <p class="small fst-italic border-start border-3 border-warning ps-2">{{ pedido.observacoes }}</p>
+    {% endif %}
+    <div class="d-flex gap-2">
+      <form action="{% url 'dashboard:avancar-pedido' pedido.id %}" method="post" class="flex-grow-1">
+        {% csrf_token %}
+        <input type="hidden" name="origem" value="cozinha">
+        <button type="submit" class="btn btn-sm btn-success w-100">
+          <i class="bi bi-arrow-right"></i> {{ pedido.nome_proximo_status }}
+        </button>
+      </form>
+      {% if pedido.status != "pronto" %}
+      <form action="{% url 'dashboard:cancelar-pedido' pedido.id %}" method="post">
+        {% csrf_token %}
+        <input type="hidden" name="origem" value="cozinha">
+        <button type="submit" class="btn btn-sm btn-outline-danger">Cancelar</button>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+</div>

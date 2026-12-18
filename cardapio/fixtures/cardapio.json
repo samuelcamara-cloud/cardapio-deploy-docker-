@@ -1,0 +1,226 @@
+[
+    {
+        "model": "cardapio.categoria",
+        "pk": 1,
+        "fields": {
+            "nome": "Lanches",
+            "ordem": 1
+        }
+    },
+    {
+        "model": "cardapio.categoria",
+        "pk": 2,
+        "fields": {
+            "nome": "Porções",
+            "ordem": 2
+        }
+    },
+    {
+        "model": "cardapio.categoria",
+        "pk": 3,
+        "fields": {
+            "nome": "Bebidas",
+            "ordem": 3
+        }
+    },
+    {
+        "model": "cardapio.categoria",
+        "pk": 4,
+        "fields": {
+            "nome": "Sobremesas",
+            "ordem": 4
+        }
+    },
+    {
+        "model": "cardapio.produto",
+        "pk": 1,
+        "fields": {
+            "categoria": 1,
+            "nome": "X-Burguer",
+            "descricao": "Pão, hambúrguer artesanal de 150 g, queijo e maionese da casa.",
+            "preco": "18.90",
+            "imagem": "",
+            "disponivel": true
+        }
+    },
+    {
+        "model": "cardapio.produto",
+        "pk": 2,
+        "fields": {
+            "categoria": 1,
+            "nome": "X-Salada",
+            "descricao": "Pão, hambúrguer, queijo, alface, tomate e maionese.",
+            "preco": "20.90",
+            "imagem": "",
+            "disponivel": true
+        }
+    },
+    {
+        "model": "cardapio.produto",
+        "pk": 3,
+        "fields": {
+            "categoria": 1,
+            "nome": "X-Bacon",
+            "descricao": "Pão, hambúrguer, queijo, bacon crocante e cebola caramelizada.",
+            "preco": "24.90",
+            "imagem": "",
+            "disponivel": true
+        }
+    },
+    {
+        "model": "cardapio.produto",
+        "pk": 4,
+        "fields": {
+            "categoria": 1,
+            "nome": "Misto Quente",
+            "descricao": "Pão de forma, presunto e queijo na chapa.",
+            "preco": "9.50",
+            "imagem": "",
+            "disponivel": true
+        }
+    },
+    {
+        "model": "cardapio.produto",
+        "pk": 5,
+        "fields": {
+            "categoria": 2,
+            "nome": "Batata Frita",
+            "descricao": "Porção de batata frita crocante (400 g).",
+            "preco": "16.00",
+            "imagem": "",
+            "disponivel": true
+        }
+    },
+    {
+        "model": "cardapio.produto",
+        "pk": 6,
+        "fields": {
+            "categoria": 2,
+            "nome": "Macaxeira Frita",
+            "descricao": "Porção de macaxeira frita com manteiga da terra.",
+            "preco": "18.00",
+            "imagem": "",
+            "disponivel": true
+        }
+    },
+    {
+        "model": "cardapio.produto",
+        "pk": 7,
+        "fields": {
+            "categoria": 2,
+            "nome": "Anéis de Cebola",
+            "descricao": "Anéis de cebola empanados com molho barbecue.",
+            "preco": "19.50",
+            "imagem": "",
+            "disponivel": false
+        }
+    },
+    {
+        "model": "cardapio.produto",
+        "pk": 8,
+        "fields": {
+            "categoria": 2,
+            "nome": "Frango a Passarinho",
+            "descricao": "Porção de frango frito com alho (500 g).",
+            "preco": "29.90",
+            "imagem": "",
+            "disponivel": true
+        }
+    },
+    {
+        "model": "cardapio.produto",
+        "pk": 9,
+        "fields": {
+            "categoria": 3,
+            "nome": "Refrigerante Lata",
+            "descricao": "Lata 350 ml (cola, guaraná ou laranja).",
+            "preco": "6.00",
+            "imagem": "",
+            "disponivel": true
+        }
+    },
+    {
+        "model": "cardapio.produto",
+        "pk": 10,
+        "fields": {
+            "categoria": 3,
+            "nome": "Suco de Laranja",
+            "descricao": "Suco natural de laranja, 400 ml.",
+            "preco": "8.50",
+            "imagem": "",
+            "disponivel": true
+        }
+    },
+    {
+        "model": "cardapio.produto",
+        "pk": 11,
+        "fields": {
+            "categoria": 3,
+            "nome": "Suco de Cajá",
+            "descricao": "Suco de polpa de cajá, 400 ml.",
+            "preco": "8.00",
+            "imagem": "",
+            "disponivel": true
+        }
+    },
+    {
+        "model": "cardapio.produto",
+        "pk": 12,
+        "fields": {
+            "categoria": 3,
+            "nome": "Água Mineral",
+            "descricao": "Garrafa 500 ml, com ou sem gás.",
+            "preco": "4.00",
+            "imagem": "",
+            "disponivel": true
+        }
+    },
+    {
+        "model": "cardapio.produto",
+        "pk": 13,
+        "fields": {
+            "categoria": 4,
+            "nome": "Pudim",
+            "descricao": "Fatia de pudim de leite condensado.",
+            "preco": "9.00",
+            "imagem": "",
+            "disponivel": true
+        }
+    },
+    {
+        "model": "cardapio.produto",
+        "pk": 14,
+        "fields": {
+            "categoria": 4,
+            "nome": "Mousse de Maracujá",
+            "descricao": "Taça de mousse de maracujá.",
+            "preco": "8.50",
+            "imagem": "",
+            "disponivel": true
+        }
+    },
+    {
+        "model": "cardapio.produto",
+        "pk": 15,
+        "fields": {
+            "categoria": 4,
+            "nome": "Brownie",
+            "descricao": "Brownie de chocolate com castanhas.",
+            "preco": "10.00",
+            "imagem": "",
+            "disponivel": false
+        }
+    },
+    {
+        "model": "cardapio.produto",
+        "pk": 16,
+        "fields": {
+            "categoria": 4,
+            "nome": "Cocada",
+            "descricao": "Cocada branca cremosa.",
+            "preco": "5.00",
+            "imagem": "",
+            "disponivel": true
+        }
+    }
+]

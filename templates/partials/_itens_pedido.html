@@ -1,0 +1,26 @@
+<table class="table align-middle mb-0">
+  <thead>
+    <tr>
+      <th>Produto</th>
+      <th class="text-center">Qtd.</th>
+      <th class="text-end">Preço</th>
+      <th class="text-end">Subtotal</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in pedido.itens %}
+    <tr>
+      <td>{{ item.produto.nome }}</td>
+      <td class="text-center">{{ item.quantidade }}</td>
+      <td class="text-end text-nowrap">R$ {{ item.preco_unitario }}</td>
+      <td class="text-end text-nowrap">R$ {{ item.subtotal }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+  <tfoot>
+    <tr class="fw-bold">
+      <td colspan="3">Total</td>
+      <td class="text-end text-nowrap text-danger">R$ {{ pedido.total }}</td>
+    </tr>
+  </tfoot>
+</table>

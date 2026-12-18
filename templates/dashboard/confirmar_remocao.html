@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Remover {{ objeto }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card border-danger shadow-sm">
+      <div class="card-body p-4 text-center">
+        <i class="bi bi-exclamation-triangle text-danger display-4"></i>
+        <h1 class="h4 my-3">Remover "{{ objeto }}"?</h1>
+        <p>Essa ação não pode ser desfeita.</p>
+        <form method="post" class="d-flex justify-content-center gap-2">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-danger">Sim, remover</button>
+          <a href="{% url voltar %}" class="btn btn-outline-secondary">Cancelar</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock content %}

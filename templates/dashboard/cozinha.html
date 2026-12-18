@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Cozinha{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1 class="h2 mb-0"><i class="bi bi-fire text-danger"></i> Cozinha</h1>
+  <span class="text-body-secondary">Pedidos de {% now "d/m/Y" %} - atualiza a cada 15 segundos</span>
+</div>
+
+<div data-atualizar data-url="{% url 'dashboard:ajax-cozinha' %}">
+  {% include "dashboard/partials/_colunas_cozinha.html" %}
+</div>
+{% endblock content %}
+
+{% block scripts %}
+<script src="{% static 'js/atualizar.js' %}"></script>
+{% endblock scripts %}

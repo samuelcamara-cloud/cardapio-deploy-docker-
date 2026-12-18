@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Pedido #{{ pedido.id }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <a href="{% url 'cardapio:meus-pedidos' %}" class="btn btn-link px-0"><i class="bi bi-arrow-left"></i> Meus pedidos</a>
+    <h1 class="h2 mb-3">Pedido #{{ pedido.id }}</h1>
+
+    {# só atualiza enquanto o pedido não foi entregue ou cancelado #}
+    <div {% if pedido.aberto %}data-atualizar{% endif %} data-url="{% url 'cardapio:ajax-andamento-pedido' pedido.id %}">
+      {% include "cardapio/partials/_andamento_pedido.html" %}
+    </div>
+
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        {% include "partials/_dados_pedido.html" %}
+      </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        {% include "partials/_itens_pedido.html" %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock content %}
+
+{% block scripts %}
+<script src="{% static 'js/atualizar.js' %}"></script>
+{% endblock scripts %}

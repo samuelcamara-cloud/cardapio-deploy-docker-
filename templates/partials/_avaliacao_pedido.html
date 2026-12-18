@@ -1,0 +1,10 @@
+{% if pedido.nota %}
+<div class="border rounded p-3 bg-light">
+  <div class="fw-semibold">
+    <i class="bi bi-star-fill text-warning"></i> {{ pedido.get_nota_display }}
+  </div>
+  {% if pedido.comentario %}
+  <p class="mb-0 mt-1 fst-italic">"{{ pedido.comentario }}"</p>
+  {% endif %}
+</div>
+{% endif %}

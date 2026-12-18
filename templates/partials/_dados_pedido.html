@@ -1,0 +1,8 @@
+<dl class="row mb-0">
+  <dt class="col-sm-4">Feito em</dt>
+  <dd class="col-sm-8">{{ pedido.criado_em|date:"d/m/Y H:i" }}</dd>
+  <dt class="col-sm-4">Tipo</dt>
+  <dd class="col-sm-8">{{ pedido.get_tipo_display }}{% if pedido.mesa %} {{ pedido.mesa }}{% endif %}</dd>
+  <dt class="col-sm-4">Observações</dt>
+  <dd class="col-sm-8">{{ pedido.observacoes|default:"-" }}</dd>
+</dl>

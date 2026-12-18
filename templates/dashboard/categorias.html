@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+
+{% block title %}Categorias{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <h1 class="h2 mb-4">Categorias</h1>
+
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        <h2 class="h6 card-title">Nova categoria</h2>
+        <form method="post">
+          {% csrf_token %}
+          {{ form|crispy }}
+          <button type="submit" class="btn btn-danger"><i class="bi bi-plus-lg"></i> Criar</button>
+        </form>
+      </div>
+    </div>
+
+    {% if categorias %}
+    <ul class="list-group shadow-sm">
+      {% for categoria in categorias %}
+      <li class="list-group-item d-flex align-items-center gap-2">
+        <span class="badge text-bg-secondary">{{ categoria.ordem }}</span>
+        <span class="me-auto fw-semibold">{{ categoria.nome }}</span>
+        {# subir e descer mudam a ordem no cardápio #}
+        <form action="{% url 'dashboard:mover-categoria' categoria.id 'subir' %}" method="post">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-sm btn-outline-secondary" title="Subir" {% if forloop.first %}disabled{% endif %}>
+            <i class="bi bi-arrow-up"></i>
+          </button>
+        </form>
+        <form action="{% url 'dashboard:mover-categoria' categoria.id 'descer' %}" method="post">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-sm btn-outline-secondary" title="Descer" {% if forloop.last %}disabled{% endif %}>
+            <i class="bi bi-arrow-down"></i>
+          </button>
+        </form>
+        <a href="{% url 'dashboard:editar-categoria' categoria.id %}" class="btn btn-sm btn-outline-primary">Renomear</a>
+        <a href="{% url 'dashboard:remover-categoria' categoria.id %}" class="btn btn-sm btn-outline-danger" title="Excluir">
+          <i class="bi bi-trash"></i>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <div class="alert alert-light text-center">Nenhuma categoria cadastrada.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock content %}

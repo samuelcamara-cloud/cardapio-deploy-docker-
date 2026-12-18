@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Cardápio{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+  <h1 class="h2 mb-0">Cardápio</h1>
+  <form method="get" role="search">
+    <div class="input-group">
+      <input type="search" name="q" value="{{ busca }}" class="form-control" placeholder="Buscar pelo nome" aria-label="Buscar pelo nome">
+      <button class="btn btn-outline-secondary" type="submit"><i class="bi bi-search"></i></button>
+    </div>
+  </form>
+</div>
+
+{% if secoes %}
+  {# atalhos para as seções #}
+  <nav class="nav nav-pills mb-4">
+    {% for secao in secoes %}
+    <a class="nav-link" href="#categoria-{{ secao.categoria.id }}">{{ secao.categoria.nome }}</a>
+    {% endfor %}
+  </nav>
+
+  {% for secao in secoes %}
+  <section id="categoria-{{ secao.categoria.id }}" class="mb-5">
+    <h2 class="h4 border-bottom pb-2 mb-3">{{ secao.categoria.nome }}</h2>
+    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3">
+      {% for produto in secao.produtos %}
+      <div class="col">
+        {% include "cardapio/partials/_card_produto.html" %}
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+{% elif busca %}
+  <div class="alert alert-light text-center">
+    Nenhum produto encontrado para "{{ busca }}". <a href="{% url 'cardapio:index' %}">Ver o cardápio completo</a>.
+  </div>
+{% else %}
+  <div class="alert alert-light text-center">
+    <i class="bi bi-hourglass-split"></i> Cardápio em atualização.
+  </div>
+{% endif %}
+{% endblock content %}

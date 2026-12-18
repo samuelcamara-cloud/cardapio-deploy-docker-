@@ -1,0 +1,7 @@
+{% load static %}
+{# usado dentro de uma div .ratio, que define a proporção da imagem #}
+{% if produto.imagem %}
+<img src="{{ produto.imagem.url }}" alt="{{ produto.nome }}" class="object-fit-cover rounded">
+{% else %}
+<img src="{% static 'cardapio/placeholder/produto.png' %}" alt="{{ produto.nome }}" class="object-fit-cover rounded">
+{% endif %}

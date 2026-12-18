@@ -1,0 +1,26 @@
+{# produto indisponível aparece esmaecido (opacity-50) e sem o botão "+" #}
+<div class="card h-100 shadow-sm {% if not produto.disponivel %}opacity-50{% endif %}">
+  <div class="ratio ratio-4x3">
+    {% include "cardapio/partials/_imagem_produto.html" %}
+  </div>
+  <div class="card-body d-flex flex-column">
+    <h3 class="h6 card-title">
+      <a href="{% url 'cardapio:detalhar-produto' produto.id %}" class="stretched-link link-dark text-decoration-none">{{ produto.nome }}</a>
+    </h3>
+    <div class="mt-auto d-flex justify-content-between align-items-center">
+      <span class="fw-bold text-danger">R$ {{ produto.preco }}</span>
+      {% if not produto.disponivel %}
+      <span class="badge text-bg-secondary">Indisponível</span>
+      {% elif user.is_authenticated and not perms.cardapio.change_pedido %}
+      {# position-relative e z-2 deixam o botão acima do stretched-link #}
+      <form action="{% url 'cardapio:adicionar' produto.id %}" method="post" class="position-relative z-2">
+        {% csrf_token %}
+        <input type="hidden" name="quantidade" value="1">
+        <button type="submit" class="btn btn-danger btn-sm rounded-circle" title="Adicionar à sacola">
+          <i class="bi bi-plus-lg"></i>
+        </button>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+</div>

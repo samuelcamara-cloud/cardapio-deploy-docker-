@@ -1,0 +1,20 @@
+{# linha do tempo: recebido -> em preparo -> pronto -> entregue #}
+{% if pedido.status == "cancelado" %}
+<div class="alert alert-secondary mb-0">
+  <i class="bi bi-x-circle"></i> Este pedido foi cancelado.
+</div>
+{% else %}
+<div class="row text-center g-2">
+  {% for etapa in pedido.etapas %}
+  <div class="col-3">
+    {% if etapa.concluida %}
+    <i class="bi bi-check-circle-fill text-success fs-2"></i>
+    <div class="small fw-semibold">{{ etapa.nome }}</div>
+    {% else %}
+    <i class="bi bi-circle text-body-tertiary fs-2"></i>
+    <div class="small text-body-secondary">{{ etapa.nome }}</div>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% endif %}

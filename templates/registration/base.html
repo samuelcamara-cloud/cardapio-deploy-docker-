@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-5">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        {% block conteudo_conta %}
+        {% endblock conteudo_conta %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock content %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+
+{% block title %}{% if produto %}Editar produto{% else %}Novo produto{% endif %}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <a href="{% url 'dashboard:produtos' %}" class="btn btn-link px-0"><i class="bi bi-arrow-left"></i> Produtos</a>
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h1 class="h3 mb-4">{% if produto %}Editar {{ produto.nome }}{% else %}Novo produto{% endif %}</h1>
+        {# enctype necessário para o upload da imagem #}
+        <form method="post" enctype="multipart/form-data">
+          {% csrf_token %}
+          {{ form|crispy }}
+          <div class="d-flex justify-content-between">
+            <button type="submit" class="btn btn-danger">Salvar</button>
+            {% if produto %}
+            <a href="{% url 'dashboard:remover-produto' produto.id %}" class="btn btn-outline-danger">
+              <i class="bi bi-trash"></i> Excluir
+            </a>
+            {% endif %}
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock content %}
